@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz Musical</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    body { font-family: Arial, sans-serif; background:#111; color:white; text-align:center; padding:20px; }
+    #app { max-width:600px; margin:auto; }
+    button { padding:10px 20px; margin:10px; border:none; border-radius:8px; font-size:18px; cursor:pointer; }
+    .btn { background:#333; color:white; }
+    .btn:hover { background:#555; }
+    audio { margin-top:20px; }
+    .question { margin-top:30px; font-size:22px; }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <h1>?? Quiz Musical</h1>
+    <h3>Pr&ecirc;ts pour une vaute ? <br /><img src="icon-192.png" width="102" height="119" /><img src="Vaute_01.png" width="102" height="119" /></h3>
+    <p id="score"></p>
+    <audio id="player" controls></audio>
+
+    <div id="questionZone"></div>
+  </div>
+
+  <script>
+    const questions = [
+      
+
+
+
+
+
+           
+      { extrait: "Music_26_Saian Super Crew.mp3", options: ["Saian Super Crew", "Visage", "Epica", "Era"], correct: 0 },
+      
+      { extrait: "Music_27_Midnight Oil.mp3", options: ["Talk Talk", "Gotye", "Queen", "Midnight Oil"], correct: 3 },
+      
+      { extrait: "Music_34_Visage.mp3", options: ["Visage", "Roxette", "Queen", "Soraya"], correct: 0 },
+      
+      { extrait: "Music_29_Rammstein.mp3", options: ["Bangles", "Ram Jam", "Rammstein", "Toto"], correct: 2 },
+      
+      { extrait: "Music_30_Shakira1.mp3", options: ["Bangles", "Ram Jam", "Shakira", "Toto"], correct: 2 },
+      
+      { extrait: "Music_31_Supertramp.mp3", options: ["Supertramp", "Ram Jam", "Shakira", "Toto"], correct: 0 },
+      
+      { extrait: "Music_32_M.Jackson.mp3", options: ["Cher", "M. Jackson", "Karen Cheryl", "Barbara"], correct: 1 },
+      
+      { extrait: "Music_33_Natasha St-Pierre.mp3", options: ["Cher", "Natasha St-Pierre", "Karen Cheryl", "Barbara"], correct: 1 },
+      
+      { extrait: "Music_34_Visage.mp3", options: ["Cher", "Natasha St-Pierre", "Visage", "Barbara"], correct: 2 },
+      
+      { extrait: "Music_35_Era.mp3", options: ["Bangles", "Ram Jam", "Era", "Toto"], correct: 2 },
+      
+      { extrait: "Music_13_Status Quo.mp3", options: ["Status Quo", "Adamo", "Queen", "Soraya"], correct: 0 },
+      
+      { extrait: "Music_22_Beyoncé2.mp3", options: ["Scatman", "Sting", "Abba", "Beyoncé"], correct: 3 },
+      
+      { extrait: "Music_19_GermainJackson.mp3", options: ["Epica", "Culture Club", "Germain Jackson", "Michael Sembelo"], correct: 2 },
+      
+      { extrait: "Music_02_Talk Talk.mp3", options: ["Talk Talk", "Duran Duran", "Black Eyed Peas", "Madonna"], correct: 0 },
+      
+      { extrait: "Music_14_Guns n Roses.mp3", options: ["Michael Jackson", "Guns n Roses", "Cook Robin", "David Charvet"], correct: 1 },
+      
+      { extrait: "Music_03_Cock Robin.mp3", options: ["Michael Jackson", "Queen", "Cook Robin", "David Guetta"], correct: 2 },
+      
+      { extrait: "Music_04_Roxette.mp3", options: ["Georges Benson", "Level 42", "Roxette", "David Hallyday"], correct: 2 },
+      
+      { extrait: "Music_23_Gotye.mp3", options: ["Texas", "Gotye", "Roxette", "Cher"], correct: 1 },
+      
+      { extrait: "Music_05_Duran Duran.mp3", options: ["Lionel Richie", "Flo Rida", "Frankie Goes To H.", "Duran Duran"], correct: 3 },
+      
+      { extrait: "Music_15_Beyonce.mp3", options: ["Destina s Child", "Kiss", "Beyoncé", "Supertramp"], correct: 2 },
+      
+      { extrait: "Music_21_Destina Child.mp3", options: ["Destina s Child", "Moustaki", "Beyoncé", "Supertramp"], correct: 0 },
+      
+      { extrait: "Music_01_Sting.mp3", options: ["Earl", "Pink Floyd", "Sting", "Imagine"], correct: 2 },
+      
+      { extrait: "Music_24_Black.mp3", options: ["Earl", "Black", "Sting", "Imagine"], correct: 1 },
+      
+      { extrait: "Music_25_No Doubt.mp3", options: ["Earl", "Black", "No Doubt", "Imagine"], correct: 2 },
+      
+      { extrait: "Music_06_Darude.mp3", options: ["Abba", "Darude", "Scatman", "Coolio"], correct: 1 },
+      
+      { extrait: "Music_18_Epica.mp3", options: ["Epica", "Enya", "Laura Branigan", "Sheila"], correct: 0 },
+      
+      { extrait: "Music_07_Usher.mp3", options: ["Queen", "Usher", "Cook Robin", "Madonna"], correct: 1 },
+      
+      { extrait: "Music_17_David Gilmour.mp3", options: ["Ringo Star", "David Gilmour", "Abba", "Juanes"], correct: 1 },
+      
+      { extrait: "Music_08_Coolio.mp3", options: ["Lionel Richie", "Flo Rida", "Duran Duran", "Coolio"], correct: 3 },
+      
+      { extrait: "Music_16_B52s.mp3", options: ["Lionel Messi", "B52s", "Texas", "Chicago"], correct: 1 },
+      
+      { extrait: "Music_09_Abba.mp3", options: ["Georges Benson", "Level 42", "Abba", "David Hallyday"], correct: 2 },
+      
+      { extrait: "Music_10_Rita Mitsouko.mp3", options: ["Lionel Richie", "Rita Mitsouko", "Frankie Goes To H.", "Duran Duran"], correct: 1 },
+      
+      { extrait: "Music_20_Abba_01.mp3", options: ["Culture Beat", "Abba", "John Lennox", "Pascal Obispo"], correct: 1 },
+      
+      { extrait: "Music_11_Texas.mp3", options: ["Abba", "Darude", "Texas", "Coolio"], correct: 2 },
+      
+      { extrait: "Music_12_Nina Simone.mp3", options: ["Queen", "Usher", "Cook Robin", "Nina Simone"], correct: 3 }
+      
+    ];
+
+    let index = 0;
+    let score = 0;
+
+    function afficherQuestion() {
+      if (index >= questions.length) return afficherResultat();
+      const q = questions[index];
+      document.getElementById("player").src = q.extrait;
+      let html = `<p class='question'>Question ${index+1} / ${questions.length}</p>`;
+      q.options.forEach((opt, i) => { html += `<button class='btn' onclick='choisir(${i})'>${opt}</button><br>`; });
+      document.getElementById("questionZone").innerHTML = html;
+      document.getElementById("score").innerText = `Score : ${score}`;
+    }
+
+    function choisir(i) { if (i === questions[index].correct) score++; index++; afficherQuestion(); }
+
+    function afficherResultat() { document.getElementById("questionZone").innerHTML = `<h2> Quiz termin&eacute; !</h2><p>Ton score : ${score} / ${questions.length}</p>`; }
+
+    afficherQuestion();
+
+    // PWA service worker
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').then(() => console.log('Service Worker enregistré'));
+      });
+    }
+  </script>
+</body>
+
+</html>
+
+
